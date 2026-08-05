@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle custom scrollbar to match the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0f0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2a25;
+  border-radius: 8px;
+  border: 2px solid #0a0f0d;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #27352e;
+}
+
+@layer components {
+  /* Card surface used across dashboards */
+  .p2-card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+  .p2-input {
+    @apply w-full rounded-xl border border-border bg-base-raised px-4 py-2.5 text-sm text-ink
+      placeholder:text-ink-faint outline-none transition
+      focus:border-brand focus:ring-2 focus:ring-brand/30;
+  }
+  .p2-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-ink-muted;
+  }
+  /* Gradient glow behind the hero */
+  .p2-hero-glow {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(22, 199, 132, 0.16), transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(22, 199, 132, 0.08), transparent 60%);
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  @apply relative overflow-hidden rounded-lg bg-surface-2;
+}
+.skeleton::after {
+  @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent;
+  content: "";
+  animation: shimmer 1.5s infinite;
+}
